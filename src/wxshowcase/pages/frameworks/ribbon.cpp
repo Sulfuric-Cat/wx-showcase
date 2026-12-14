@@ -133,27 +133,27 @@ RibbonPage::RibbonPage(wxWindow* parent) : wxPanel(parent)
 
 void RibbonPage::BuildHomePage()
 {
-    const auto large = [](const char* id) {
+    const auto largeIcon = [](const char* id) {
         return wxArtProvider::GetBitmapBundle(id, wxART_OTHER, wxSize(32, 32));
     };
-    const auto small = [](const char* id) {
+    const auto smallIcon = [](const char* id) {
         return wxArtProvider::GetBitmapBundle(id, wxART_OTHER, wxSize(16, 16));
     };
 
     auto* home = new wxRibbonPage(m_ribbon, wxID_ANY, "Home");
 
     // A button bar: large buttons that shrink when space gets tight.
-    auto* clipboard = new wxRibbonPanel(home, wxID_ANY, "Clipboard", small(wxART_PASTE),
+    auto* clipboard = new wxRibbonPanel(home, wxID_ANY, "Clipboard", smallIcon(wxART_PASTE),
                                         wxDefaultPosition, wxDefaultSize,
                                         wxRIBBON_PANEL_DEFAULT_STYLE | wxRIBBON_PANEL_EXT_BUTTON);
     auto* buttons = new wxRibbonButtonBar(clipboard);
     // A hybrid button is a button and a drop-down in one.
-    buttons->AddHybridButton(ID_Paste, "Paste", large(wxART_PASTE), "Paste from the clipboard");
-    buttons->AddButton(ID_Cut, "Cut", large(wxART_CUT), "Cut the selection");
-    buttons->AddButton(ID_Copy, "Copy", large(wxART_COPY), "Copy the selection");
+    buttons->AddHybridButton(ID_Paste, "Paste", largeIcon(wxART_PASTE), "Paste from the clipboard");
+    buttons->AddButton(ID_Cut, "Cut", largeIcon(wxART_CUT), "Cut the selection");
+    buttons->AddButton(ID_Copy, "Copy", largeIcon(wxART_COPY), "Copy the selection");
 
     // A tool bar: small tools in groups.
-    auto* font = new wxRibbonPanel(home, wxID_ANY, "Font", small(wxART_EDIT));
+    auto* font = new wxRibbonPanel(home, wxID_ANY, "Font", smallIcon(wxART_EDIT));
     m_fontTools = new wxRibbonToolBar(font);
     const auto letter = [this](const wxString& text, const wxFont& fontToUse) {
         const wxSize size = FromDIP(wxSize(16, 16));
@@ -172,13 +172,13 @@ void RibbonPage::BuildHomePage()
     m_fontTools->AddToggleTool(ID_Italic, letter("I", base.Italic()), "Italic");
     m_fontTools->AddToggleTool(ID_Underline, letter("U", base.Underlined()), "Underline");
     m_fontTools->AddSeparator();
-    m_fontTools->AddTool(ID_AlignLeft, small(wxART_GO_BACK), "Align left");
-    m_fontTools->AddTool(ID_AlignCentre, small(wxART_MINUS), "Centre");
-    m_fontTools->AddTool(ID_AlignRight, small(wxART_GO_FORWARD), "Align right");
+    m_fontTools->AddTool(ID_AlignLeft, smallIcon(wxART_GO_BACK), "Align left");
+    m_fontTools->AddTool(ID_AlignCentre, smallIcon(wxART_MINUS), "Centre");
+    m_fontTools->AddTool(ID_AlignRight, smallIcon(wxART_GO_FORWARD), "Align right");
     m_fontTools->SetRows(2, 3);
 
     // A gallery: a scrollable set of previews to choose from.
-    auto* colours = new wxRibbonPanel(home, wxID_ANY, "Text colour", small(wxART_TIP));
+    auto* colours = new wxRibbonPanel(home, wxID_ANY, "Text colour", smallIcon(wxART_TIP));
     auto* gallery = new wxRibbonGallery(colours);
     const wxSize swatchSize = FromDIP(wxSize(28, 22));
     for (size_t i = 0; i < WXSIZEOF(kGalleryColours); ++i) {

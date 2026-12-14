@@ -123,11 +123,12 @@ ListCtrlPage::ListCtrlPage(wxWindow* parent) : wxPanel(parent)
 
     m_cities = new wxListView(top->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize,
                               wxLC_REPORT | wxLC_EDIT_LABELS);
-    wxVector<wxBitmapBundle> small, normal;
-    small.push_back(wxArtProvider::GetBitmapBundle(wxART_GO_HOME, wxART_LIST));
-    normal.push_back(wxArtProvider::GetBitmapBundle(wxART_GO_HOME, wxART_OTHER, wxSize(32, 32)));
-    m_cities->SetSmallImages(small);
-    m_cities->SetNormalImages(normal);
+    // ("small" is a macro in the Windows headers: avoid it as a name.)
+    wxVector<wxBitmapBundle> smallImages, normalImages;
+    smallImages.push_back(wxArtProvider::GetBitmapBundle(wxART_GO_HOME, wxART_LIST));
+    normalImages.push_back(wxArtProvider::GetBitmapBundle(wxART_GO_HOME, wxART_OTHER, wxSize(32, 32)));
+    m_cities->SetSmallImages(smallImages);
+    m_cities->SetNormalImages(normalImages);
     FillCities();
     top->Add(m_cities, ui::Fill(1));
     sizer->Add(top, ui::Fill(1));

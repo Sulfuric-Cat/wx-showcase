@@ -268,7 +268,7 @@ void ThreadsPage::CompareLocks()
         const wxStopWatch watch;
         std::vector<std::thread> workers;
         for (int t = 0; t < threads; ++t) {
-            workers.emplace_back([&increment] {
+            workers.emplace_back([&] {
                 for (int i = 0; i < increments; ++i)
                     increment();
             });
