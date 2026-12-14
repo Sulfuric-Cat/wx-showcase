@@ -1,0 +1,22 @@
+<html>
+<body>
+<ul>
+  <li><object type="text/sitemap">
+        <param name="Name" value="Introduction">
+        <param name="Local" value="intro.htm">
+      </object>
+  <li><object type="text/sitemap">
+        <param name="Name" value="Log pane">
+        <param name="Local" value="navigation.htm">
+      </object>
+  <li><object type="text/sitemap">
+        <param name="Name" value="Pages">
+        <param name="Local" value="pages.htm">
+      </object>
+  <li><object type="text/sitemap">
+        <param name="Name" value="Searching">
+        <param name="Local" value="navigation.htm">
+      </object>
+</ul>
+</body>
+</html>

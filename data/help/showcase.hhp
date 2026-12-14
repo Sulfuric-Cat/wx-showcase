@@ -1,0 +1,12 @@
+[OPTIONS]
+Compatibility=1.1
+Title=wxWidgets Showcase Help
+Contents file=showcase.hhc
+Index file=showcase.hhk
+Default topic=intro.htm
+Language=0x409 English (United States)
+
+[FILES]
+intro.htm
+navigation.htm
+pages.htm

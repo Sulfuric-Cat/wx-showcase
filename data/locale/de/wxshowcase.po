@@ -1,0 +1,42 @@
+# German translation of the wxWidgets Showcase demonstration strings.
+# The strings are used by the "Internationalisation" page.
+msgid ""
+msgstr ""
+"Project-Id-Version: wxshowcase 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Welcome to the showcase!"
+msgstr "Willkommen bei der Vorführung!"
+
+msgid "Open file"
+msgstr "Datei öffnen"
+
+msgid "Save changes before closing?"
+msgstr "Änderungen vor dem Schließen speichern?"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#, c-format
+msgid "Today is %s."
+msgstr "Heute ist %s."
+
+#, c-format
+msgid "%d file selected"
+msgid_plural "%d files selected"
+msgstr[0] "%d Datei ausgewählt"
+msgstr[1] "%d Dateien ausgewählt"
+
+# The same English word needs different translations: a message context
+# tells them apart.
+msgctxt "command"
+msgid "Open"
+msgstr "Öffnen"
+
+msgctxt "state"
+msgid "Open"
+msgstr "Geöffnet"

@@ -1,0 +1,13 @@
+// Resources of the Windows executable.
+//
+// wx.rc provides the cursors, bitmaps and icons wxWidgets itself needs. The
+// application manifest (themed controls, per-monitor DPI awareness) is in
+// wxshowcase.manifest: Microsoft-style linkers receive that file from CMake,
+// while with MinGW it has to be embedded as a resource, which is done here.
+
+#define wxUSE_NO_MANIFEST 1
+#include "wx/msw/wx.rc"
+
+#ifdef __GNUC__
+1 24 "wxshowcase.manifest"
+#endif

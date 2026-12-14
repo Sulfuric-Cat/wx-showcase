@@ -1,0 +1,81 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "debug",
+      "displayName": "Ninja, Debug",
+      "description": "Default compiler of the system, debug build (wxWidgets assertions enabled)",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "release",
+      "displayName": "Ninja, Release",
+      "inherits": "base",
+      "generator": "Ninja",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "vs2026-clangcl",
+      "displayName": "Visual Studio 2026, ClangCL toolset",
+      "description": "Solution for Visual Studio 2026 building with clang-cl (needs the 'C++ Clang tools for Windows' component and CMake 4.2 or later)",
+      "inherits": "windows-base",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "toolset": "ClangCL"
+    },
+    {
+      "name": "clang-cl-debug",
+      "displayName": "Ninja + clang-cl, Debug",
+      "description": "For 'Open Folder' in Visual Studio or a developer command prompt",
+      "inherits": "windows-base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": { "intelliSenseMode": "windows-clang-x64" }
+      }
+    },
+    {
+      "name": "clang-cl-release",
+      "displayName": "Ninja + clang-cl, Release",
+      "inherits": "clang-cl-debug",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "vs2026-clangcl-debug", "configurePreset": "vs2026-clangcl", "configuration": "Debug" },
+    { "name": "vs2026-clangcl-release", "configurePreset": "vs2026-clangcl", "configuration": "Release" },
+    { "name": "clang-cl-debug", "configurePreset": "clang-cl-debug" },
+    { "name": "clang-cl-release", "configurePreset": "clang-cl-release" }
+  ],
+  "testPresets": [
+    { "name": "debug", "configurePreset": "debug", "output": { "outputOnFailure": true } },
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    {
+      "name": "vs2026-clangcl-debug",
+      "configurePreset": "vs2026-clangcl",
+      "configuration": "Debug",
+      "output": { "outputOnFailure": true }
+    },
+    { "name": "clang-cl-debug", "configurePreset": "clang-cl-debug", "output": { "outputOnFailure": true } }
+  ]
+}

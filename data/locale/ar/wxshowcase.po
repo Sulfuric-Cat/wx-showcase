@@ -1,0 +1,46 @@
+# Arabic translation of the wxWidgets Showcase demonstration strings.
+# The strings are used by the "Internationalisation" page.
+msgid ""
+msgstr ""
+"Project-Id-Version: wxshowcase 1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Welcome to the showcase!"
+msgstr "مرحبًا بكم في العرض!"
+
+msgid "Open file"
+msgstr "فتح ملف"
+
+msgid "Save changes before closing?"
+msgstr "هل تريد حفظ التغييرات قبل الإغلاق؟"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+#, c-format
+msgid "Today is %s."
+msgstr "اليوم هو %s."
+
+#, c-format
+msgid "%d file selected"
+msgid_plural "%d files selected"
+msgstr[0] "لم يُحدَّد أي ملف (%d)"
+msgstr[1] "ملف واحد محدد (%d)"
+msgstr[2] "ملفان محددان (%d)"
+msgstr[3] "%d ملفات محددة"
+msgstr[4] "%d ملفًا محددًا"
+msgstr[5] "%d ملف محدد"
+
+# The same English word needs different translations: a message context
+# tells them apart.
+msgctxt "command"
+msgid "Open"
+msgstr "فتح"
+
+msgctxt "state"
+msgid "Open"
+msgstr "مفتوح"

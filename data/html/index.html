@@ -1,0 +1,44 @@
+<html>
+<head><title>wxHTML overview</title></head>
+<body>
+<table width="100%" cellpadding="6"><tr>
+<td width="72"><img src="memory:showcase-logo.png" width="64" height="64"></td>
+<td><h1>wxHtmlWindow</h1>
+<p>A small, fast HTML renderer for help, about boxes and reports. It is not a web
+browser: there is no CSS and no JavaScript (the <i>wxWebView</i> page shows a real
+browser engine).</p></td>
+</tr></table>
+
+<h2>Text</h2>
+<p>Paragraphs with <b>bold</b>, <i>italic</i>, <u>underlined</u> and
+<tt>fixed-pitch</tt> text, <font color="#c0392b">colours</font>,
+<font size="+2">sizes</font>, x<sup>2</sup> and H<sub>2</sub>O.</p>
+<blockquote>A block quotation is indented on both sides.</blockquote>
+<pre>Preformatted text keeps
+    its spaces and line breaks.</pre>
+
+<h2>Lists and tables</h2>
+<ul><li>unordered item</li><li>another one</li></ul>
+<ol><li>ordered item</li><li>another one</li></ol>
+<table border="1" cellpadding="4" width="80%">
+<tr bgcolor="#d6eaf8"><th>Feature</th><th>Supported</th></tr>
+<tr><td>Tables with borders and backgrounds</td><td align="center">yes</td></tr>
+<tr><td>Images, also from virtual file systems</td><td align="center">yes</td></tr>
+<tr><td>Style sheets and scripts</td><td align="center">no</td></tr>
+</table>
+
+<h2>Links</h2>
+<p>A <a href="tags.html">link to another page</a> of data/html (then use the Back
+button), and an <a href="https://www.wxwidgets.org">external link</a> that the
+program opens in the web browser.</p>
+
+<h2>Embedded controls</h2>
+<p>A tag handler written by the program can put any window in the page. This is a
+real <tt>wxGauge</tt>, created for the made-up tag
+<tt>&lt;showcasegauge value=65&gt;</tt>:</p>
+<p><showcasegauge value=65></p>
+<hr>
+<p><font size="-1" color="#808080">The picture at the top comes from memory, through
+the <tt>memory:</tt> virtual file system.</font></p>
+</body>
+</html>

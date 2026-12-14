@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XRC describes windows in XML. This file is loaded at run time by the
+  "XML resources (XRC)" page; edit it and restart the program to see the
+  panel change without recompiling anything.
+-->
+<resource xmlns="http://www.wxwidgets.org/wxxrc" version="2.5.3.0">
+
+  <object class="wxPanel" name="showcase_panel">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+
+      <object class="sizeritem">
+        <flag>wxALL|wxEXPAND</flag>
+        <border>8</border>
+        <object class="wxStaticText">
+          <label>Every control of this panel, and the sizers arranging them, come from data/xrc/demo.xrc.</label>
+        </object>
+      </object>
+
+      <object class="sizeritem">
+        <flag>wxLEFT|wxRIGHT|wxBOTTOM|wxEXPAND</flag>
+        <border>8</border>
+        <object class="wxFlexGridSizer">
+          <cols>2</cols>
+          <vgap>6</vgap>
+          <hgap>8</hgap>
+          <growablecols>1</growablecols>
+
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+            <object class="wxStaticText">
+              <label>&amp;Name:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxEXPAND</flag>
+            <object class="wxTextCtrl" name="name_text">
+              <value>World</value>
+              <hint>Who should be greeted?</hint>
+            </object>
+          </object>
+
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+            <object class="wxStaticText">
+              <label>&amp;Greeting:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxEXPAND</flag>
+            <object class="wxChoice" name="greeting_choice">
+              <selection>0</selection>
+              <content>
+                <item>Hello</item>
+                <item>Good morning</item>
+                <item>Welcome</item>
+              </content>
+            </object>
+          </object>
+
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+            <object class="wxStaticText">
+              <label>&amp;Repetitions:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxSpinCtrl" name="count_spin">
+              <value>1</value>
+              <min>1</min>
+              <max>5</max>
+            </object>
+          </object>
+
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+            <object class="wxStaticText">
+              <label>&amp;Enthusiasm:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxEXPAND</flag>
+            <object class="wxSlider" name="enthusiasm_slider">
+              <value>1</value>
+              <min>0</min>
+              <max>3</max>
+              <style>wxSL_HORIZONTAL|wxSL_AUTOTICKS</style>
+            </object>
+          </object>
+        </object>
+      </object>
+
+      <object class="sizeritem">
+        <flag>wxLEFT|wxRIGHT|wxBOTTOM|wxEXPAND</flag>
+        <border>8</border>
+        <object class="wxStaticBoxSizer">
+          <label>Options</label>
+          <orient>wxHORIZONTAL</orient>
+          <object class="sizeritem">
+            <flag>wxALL</flag>
+            <border>6</border>
+            <object class="wxCheckBox" name="upper_check">
+              <label>&amp;Upper case</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxALL</flag>
+            <border>6</border>
+            <object class="wxRadioButton" name="log_radio">
+              <label>Write to the &amp;log</label>
+              <style>wxRB_GROUP</style>
+              <value>1</value>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxALL</flag>
+            <border>6</border>
+            <object class="wxRadioButton" name="dialog_radio">
+              <label>Show in the &amp;dialog from XRC</label>
+            </object>
+          </object>
+        </object>
+      </object>
+
+      <object class="sizeritem">
+        <flag>wxLEFT|wxRIGHT|wxBOTTOM|wxEXPAND</flag>
+        <border>8</border>
+        <object class="wxBoxSizer">
+          <orient>wxHORIZONTAL</orient>
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+            <object class="wxStaticBitmap">
+              <bitmap stock_id="wxART_INFORMATION" stock_client="wxART_BUTTON"/>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <flag>wxALIGN_CENTRE_VERTICAL|wxLEFT</flag>
+            <border>6</border>
+            <object class="wxStaticText">
+              <label>Bitmaps can be stock art, as here, or files.</label>
+            </object>
+          </object>
+          <object class="spacer">
+            <option>1</option>
+          </object>
+          <object class="sizeritem">
+            <flag>wxRIGHT</flag>
+            <border>6</border>
+            <object class="wxButton" name="menu_button">
+              <label>&amp;Menu from XRC</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxButton" name="greet_button">
+              <label>&amp;Greet</label>
+              <tooltip>Handled in C++ by binding to XRCID("greet_button")</tooltip>
+            </object>
+          </object>
+        </object>
+      </object>
+    </object>
+  </object>
+
+  <object class="wxDialog" name="showcase_dialog">
+    <title>A dialog from XRC</title>
+    <style>wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER</style>
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxALL|wxEXPAND</flag>
+        <border>12</border>
+        <object class="wxTextCtrl" name="result_text">
+          <size>220,60d</size>
+          <style>wxTE_MULTILINE|wxTE_READONLY</style>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxALL|wxEXPAND</flag>
+        <border>8</border>
+        <object class="wxStdDialogButtonSizer">
+          <object class="button">
+            <object class="wxButton" name="wxID_OK"/>
+          </object>
+        </object>
+      </object>
+    </object>
+  </object>
+
+  <object class="wxMenu" name="showcase_menu">
+    <object class="wxMenuItem" name="menu_reset">
+      <label>&amp;Reset the fields</label>
+      <help>Put the initial values back</help>
+    </object>
+    <object class="separator"/>
+    <object class="wxMenuItem" name="menu_upper">
+      <label>&amp;Upper case</label>
+      <checkable>1</checkable>
+    </object>
+    <object class="wxMenu">
+      <label>&amp;Enthusiasm</label>
+      <object class="wxMenuItem" name="menu_calm">
+        <label>&amp;Calm</label>
+        <radio>1</radio>
+      </object>
+      <object class="wxMenuItem" name="menu_excited">
+        <label>&amp;Excited</label>
+        <radio>1</radio>
+      </object>
+    </object>
+  </object>
+
+</resource>
