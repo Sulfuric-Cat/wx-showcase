@@ -3,6 +3,8 @@ name: Build
 on:
   push:
     branches: [main]
+    # Pushing a tag such as v1.0.0 also publishes a release (last job).
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -69,6 +71,24 @@ jobs:
             exit 1
           fi
 
+      # The tag name for a release, otherwise the short commit hash.
+      - name: Package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="$GITHUB_REF_NAME"; else version="${GITHUB_SHA::7}"; fi
+          name="wxshowcase-$version-linux-${{ matrix.arch }}"
+          mkdir -p "dist/$name"
+          cp build/release/bin/wxshowcase "dist/$name/"
+          cp -r build/release/bin/data "dist/$name/"
+          cp README.md "dist/$name/"
+          tar -C dist -czf "dist/$name.tar.gz" "$name"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wxshowcase-linux-${{ matrix.arch }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
   windows:
     name: Windows (${{ matrix.name }})
     runs-on: windows-2025
@@ -79,8 +99,11 @@ jobs:
         include:
           - name: MSVC
             preset: release
+            package: true
+          # Not packaged: the same program as the MSVC build.
           - name: clang-cl
             preset: clang-cl-release
+            package: false
     steps:
       - uses: actions/checkout@v5
 
@@ -122,6 +145,27 @@ jobs:
       - name: Unit tests
         run: ctest --preset ${{ matrix.preset }} --output-on-failure
 
+      - name: Package
+        if: matrix.package
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { $env:GITHUB_SHA.Substring(0, 7) }
+          $name = "wxshowcase-$version-windows-x64"
+          $dir = "dist/$name"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          Copy-Item "build/${{ matrix.preset }}/bin/wxshowcase.exe" $dir
+          Copy-Item -Recurse "build/${{ matrix.preset }}/bin/data" $dir
+          Copy-Item README.md $dir
+          Compress-Archive -Path $dir -DestinationPath "dist/$name.zip"
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.package
+        with:
+          name: wxshowcase-windows-x64
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
   macos:
     name: macOS (Apple Clang)
     runs-on: macos-15
@@ -147,3 +191,53 @@ jobs:
 
       - name: Unit tests
         run: ctest --preset release
+
+      - name: Package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="$GITHUB_REF_NAME"; else version="${GITHUB_SHA::7}"; fi
+          mkdir -p dist
+          ditto -c -k --keepParent build/release/bin/wxshowcase.app \
+            "dist/wxshowcase-$version-macos-$(uname -m).zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wxshowcase-macos
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  # Runs for version tags only, once every build has passed.
+  release:
+    name: Release
+    if: github.ref_type == 'tag'
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wxshowcase-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l dist
+          cat > notes.md <<'NOTES'
+          A personal self-study project, not an actively maintained product: see the README.
+
+          **Running the packages**
+
+          - **Linux** (built on Ubuntu 24.04): needs GTK 3, WebKitGTK 4.1, GStreamer, libcurl,
+            libsecret and libnotify, e.g. `sudo apt install libgtk-3-0t64 libwebkit2gtk-4.1-0
+            libgstreamer-plugins-base1.0-0 libcurl4t64 libsecret-1-0 libnotify4`.
+          - **Windows**: needs the Microsoft Visual C++ Redistributable (x64), version 2015-2026.
+          - **macOS**: the application is not signed. Open it with right-click > Open the first
+            time, or run `xattr -dr com.apple.quarantine wxshowcase.app`.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md --generate-notes --verify-tag

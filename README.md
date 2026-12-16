@@ -117,6 +117,27 @@ on Linux with GCC, on x64 and arm64 (followed by the unit tests and a `--tour` o
 a virtual display), on Windows with MSVC and with clang-cl, and on macOS with
 Apple Clang (each followed by the unit tests).
 
+Each run also packages the program for Linux (x64 and arm64), Windows and macOS;
+the packages can be downloaded from the run's page under *Artifacts* for 30 days.
+
+### Releases
+
+Pushing a version tag publishes a GitHub release with those packages attached,
+once all the builds have passed:
+
+```bash
+git tag v1.0.0
+```
+
+```bash
+git push origin v1.0.0
+```
+
+The packages are not installers: unpack and run `wxshowcase` (Linux),
+`wxshowcase.exe` (Windows) or `wxshowcase.app` (macOS). Linux needs the GTK,
+WebKitGTK and GStreamer runtime libraries, Windows the Visual C++
+Redistributable, and the macOS application is not signed.
+
 ## Running
 
 ```

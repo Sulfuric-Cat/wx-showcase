@@ -14,3 +14,6 @@ compile_commands.json
 *.swp
 *~
 .DS_Store
+
+# Packages made by the CI workflow
+/dist/
