@@ -174,11 +174,19 @@ StaticInfoPage::StaticInfoPage(wxWindow* parent) : DemoPage(parent)
     auto* row = new wxBoxSizer(wxHORIZONTAL);
     Root()->Add(row, wxSizerFlags().Expand());
 
+#ifdef wxHAS_WINDOW_LABEL_IN_STATIC_BOX
     // A static box whose label is another control, here a check box that
     // enables the contents.
     auto* enable = new wxCheckBox(this, wxID_ANY, "wxStaticBox with a check box as label");
-    enable->SetValue(true);
     auto* labelled = new wxStaticBoxSizer(new wxStaticBox(this, wxID_ANY, enable), wxVERTICAL);
+#else
+    // Not every port supports a control as the label of a static box (macOS
+    // doesn't): there the check box goes inside the box.
+    auto* labelled = new wxStaticBoxSizer(wxVERTICAL, this, "wxStaticBox");
+    auto* enable = new wxCheckBox(labelled->GetStaticBox(), wxID_ANY, "Enable the options");
+    labelled->Add(enable, wxSizerFlags().Border());
+#endif
+    enable->SetValue(true);
     auto* first = new wxCheckBox(labelled->GetStaticBox(), wxID_ANY, "First option");
     auto* second = new wxCheckBox(labelled->GetStaticBox(), wxID_ANY, "Second option");
     labelled->Add(first, wxSizerFlags().Border());
