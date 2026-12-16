@@ -55,7 +55,10 @@ build/release/bin/wxshowcase
 ### Windows, Visual Studio 2026 with clang
 
 Install the *Desktop development with C++* workload with the *C++ Clang tools
-for Windows* component. Then either
+for Windows* component. Use the clang-cl that comes with it: the standard
+library of Visual Studio 2026 rejects older versions of Clang, so a separately
+installed LLVM that comes first on `PATH` can make the build fail with
+"error STL1000: Unexpected compiler version". Then either
 
 - open the folder in Visual Studio and choose the **Ninja + clang-cl** preset, or
 - generate a solution using the ClangCL toolset from a developer command prompt:
@@ -110,9 +113,9 @@ ctest --preset release
 ### Continuous integration
 
 `.github/workflows/build.yml` builds the project on every push and pull request:
-on Linux with GCC (followed by the unit tests and a `--tour` of all pages under
-a virtual display), and on Windows with MSVC and with clang-cl (followed by the
-unit tests).
+on Linux with GCC, on x64 and arm64 (followed by the unit tests and a `--tour` of all pages under
+a virtual display), on Windows with MSVC and with clang-cl, and on macOS with
+Apple Clang (each followed by the unit tests).
 
 ## Running
 

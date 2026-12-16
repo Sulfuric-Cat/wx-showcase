@@ -16,9 +16,18 @@ permissions:
 
 jobs:
   linux:
-    name: Linux (GCC)
-    runs-on: ubuntu-24.04
+    name: Linux ${{ matrix.arch }} (GCC)
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          # Free for public repositories only.
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v5
 
@@ -80,12 +89,29 @@ jobs:
         with:
           arch: x64
 
+      # The runner also has a standalone LLVM, older than what the Visual
+      # Studio standard library accepts: use the clang-cl that comes with
+      # Visual Studio (its "C++ Clang tools for Windows" component) instead.
+      - name: Use the clang-cl of Visual Studio
+        if: matrix.preset == 'clang-cl-release'
+        shell: pwsh
+        run: |
+          $llvm = Join-Path $env:VCINSTALLDIR "Tools\Llvm\x64\bin"
+          if (-not (Test-Path (Join-Path $llvm "clang-cl.exe"))) {
+            Write-Error "Visual Studio's clang-cl was not found in $llvm"
+            exit 1
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $llvm
+
       - name: Show the tools
         shell: pwsh
         run: |
           cmake --version
           ninja --version
-          if ("${{ matrix.preset }}" -eq "clang-cl-release") { clang-cl --version }
+          if ("${{ matrix.preset }}" -eq "clang-cl-release") {
+            (Get-Command clang-cl).Source
+            clang-cl --version
+          }
 
       - name: Configure
         run: cmake --preset ${{ matrix.preset }}
@@ -95,3 +121,29 @@ jobs:
 
       - name: Unit tests
         run: ctest --preset ${{ matrix.preset }} --output-on-failure
+
+  macos:
+    name: macOS (Apple Clang)
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      # CMake is preinstalled; Ninja and gettext (for the translations) are not.
+      - name: Install dependencies
+        run: brew install ninja gettext
+
+      - name: Show the tools
+        run: |
+          cmake --version
+          ninja --version
+          clang++ --version
+
+      - name: Configure
+        run: cmake --preset release
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Unit tests
+        run: ctest --preset release
