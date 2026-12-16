@@ -1,5 +1,7 @@
 # wxWidgets Showcase
 
+[![Build](https://github.com/Sulfuric-Cat/wx-showcase/actions/workflows/build.yml/badge.svg)](https://github.com/Sulfuric-Cat/wx-showcase/actions/workflows/build.yml)
+
 > [!NOTE]
 > **This is a personal self-study project.** I made it to learn wxWidgets,
 > CMake and related tools. It is not actively developed or maintained, it is
@@ -104,6 +106,13 @@ it dynamically. To use a wxWidgets you built and installed yourself, pass
 ```bash
 ctest --preset release
 ```
+
+### Continuous integration
+
+`.github/workflows/build.yml` builds the project on every push and pull request:
+on Linux with GCC (followed by the unit tests and a `--tour` of all pages under
+a virtual display), and on Windows with MSVC and with clang-cl (followed by the
+unit tests).
 
 ## Running
 

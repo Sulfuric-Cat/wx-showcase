@@ -1,0 +1,97 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch makes the running build pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux (GCC)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build gettext xvfb xauth \
+            libgtk-3-dev libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev \
+            libwebkit2gtk-4.1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            libcurl4-openssl-dev libsecret-1-dev libnotify-dev libxtst-dev
+
+      - name: Configure
+        run: cmake --preset release
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Unit tests
+        run: ctest --preset release
+
+      # Visits every page under a virtual display. Failed wxWidgets
+      # assertions are reported on stderr during the tour (see --tour).
+      - name: Smoke test (tour of all pages)
+        working-directory: build/release/bin
+        run: |
+          expected=$(xvfb-run -a ./wxshowcase --list-pages | grep -c ' / ')
+          xvfb-run -a -s "-screen 0 1300x880x24" \
+            timeout 600 ./wxshowcase --tour "$RUNNER_TEMP/tour" > "$RUNNER_TEMP/tour.log" 2>&1
+          cat "$RUNNER_TEMP/tour.log"
+          visited=$(grep -c '^page ' "$RUNNER_TEMP/tour.log")
+          echo "Pages registered: $expected, visited: $visited"
+          if grep -q '^ASSERT ' "$RUNNER_TEMP/tour.log"; then
+            echo "::error::A wxWidgets assertion failed during the tour"
+            exit 1
+          fi
+          if [ "$visited" -ne "$expected" ] || [ "$expected" -eq 0 ]; then
+            echo "::error::The tour visited $visited of $expected pages"
+            exit 1
+          fi
+
+  windows:
+    name: Windows (${{ matrix.name }})
+    runs-on: windows-2025
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: MSVC
+            preset: release
+          - name: clang-cl
+            preset: clang-cl-release
+    steps:
+      - uses: actions/checkout@v5
+
+      # Puts cl.exe, clang-cl, the Windows SDK and Ninja on PATH.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Show the tools
+        shell: pwsh
+        run: |
+          cmake --version
+          ninja --version
+          if ("${{ matrix.preset }}" -eq "clang-cl-release") { clang-cl --version }
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Unit tests
+        run: ctest --preset ${{ matrix.preset }} --output-on-failure

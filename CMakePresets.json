@@ -76,6 +76,7 @@
       "configuration": "Debug",
       "output": { "outputOnFailure": true }
     },
-    { "name": "clang-cl-debug", "configurePreset": "clang-cl-debug", "output": { "outputOnFailure": true } }
+    { "name": "clang-cl-debug", "configurePreset": "clang-cl-debug", "output": { "outputOnFailure": true } },
+    { "name": "clang-cl-release", "configurePreset": "clang-cl-release", "output": { "outputOnFailure": true } }
   ]
 }
