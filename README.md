@@ -1,5 +1,11 @@
 # wxWidgets Showcase
 
+> [!NOTE]
+> **This is a personal self-study project.** I made it to learn wxWidgets,
+> CMake and related tools. It is not actively developed or maintained, it is
+> not a product, and issues or pull requests may not get a response. You are
+> welcome to read it or reuse parts of it, but please don't rely on it.
+
 A tour of [wxWidgets](https://www.wxwidgets.org) **3.4.0** in one C++17
 application: 64 pages, each demonstrating one area of the library with working,
 commented code, in a main window with a searchable navigation tree and an event
