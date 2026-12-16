@@ -8,10 +8,12 @@ on:
   pull_request:
   workflow_dispatch:
 
-# A newer push to the same branch makes the running build pointless.
+# One run at a time per branch or tag. A newer push to a pull request cancels
+# its running build; on main and on tags the running build finishes first and
+# the new one waits.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
